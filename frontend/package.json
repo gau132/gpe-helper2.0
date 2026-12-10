@@ -25,6 +25,7 @@
     "prestart": "echo. && echo ================================================= && echo    GPE Helper is starting at: && echo    http://localhost:3000 && echo ================================================= && echo.",
     "start": "cross-env NODE_OPTIONS=--openssl-legacy-provider BROWSER=none react-scripts start",    "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:ci": "cross-env CI=true react-scripts test --watchAll=false",
     "eject": "react-scripts eject",
     "lint": "eslint 'src/**/*.js'"
   },

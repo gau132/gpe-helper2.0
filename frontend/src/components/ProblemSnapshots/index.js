@@ -6,6 +6,7 @@ import {
 } from 'semantic-ui-react';
 
 import parse from 'html-react-parser';
+import { rewriteAssetPaths } from '../../utils/problems';
 import './style.css';
 
 function ProblemSnapshots({ modalData, handleStatusCallback }) {
@@ -21,10 +22,7 @@ function ProblemSnapshots({ modalData, handleStatusCallback }) {
   const visible = isModal ? modalData.visible : true;
 
   function parseData(jsonObject) {
-    const updatedContent = jsonObject.content.replace(
-      /src="\//g,
-      `src="${process.env.PUBLIC_URL}/`,
-    );
+    const updatedContent = rewriteAssetPaths(jsonObject.content, process.env.PUBLIC_URL);
     setData({
       content: updatedContent,
       code: jsonObject.code || '',
@@ -123,6 +121,7 @@ function ProblemSnapshots({ modalData, handleStatusCallback }) {
                 circular
                 icon="copy"
                 className="copy-btn"
+                aria-label="複製程式碼"
                 onClick={() => {
                   navigator.clipboard.writeText(data.code);
                   alert('Code copied to clipboard!');

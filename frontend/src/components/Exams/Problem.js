@@ -6,29 +6,16 @@ import {
   Table,
   Label,
 } from 'semantic-ui-react';
-import _ from 'lodash';
+import { nextSort } from '../../utils/problems';
 
 import ProblemSnapshots from '../ProblemSnapshots';
 
 const problemReducer = (state, action) => {
   switch (action.type) {
     case 'CHANGE_SORT':
-      if (state.column === action.column) {
-        return {
-          column: action.column,
-          data: state.data.slice().reverse(),
-          direction:
-            state.direction === 'ascending' ? 'descending' : 'ascending',
-        };
-      }
-
-      return {
-        column: action.column,
-        data: _.sortBy(state.data, [action.column]).reverse(),
-        direction: 'descending',
-      };
+      return nextSort(state, action.column);
     default:
-      throw new Error();
+      throw new Error(`Unknown action: ${action.type}`);
   }
 };
 

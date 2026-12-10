@@ -7,6 +7,7 @@ import {
   Icon,
 } from 'semantic-ui-react';
 import Problem from './Problem';
+import { sortExamKeys } from '../../utils/problems';
 
 function Exams({ className, ExamData }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -30,7 +31,7 @@ function Exams({ className, ExamData }) {
       <Container className="accordion-container">
         <Accordion fluid className="modern-accordion">
           {ExamData
-            && Object.keys(ExamData).sort((a, b) => b - a).map((key, i) => (
+            && sortExamKeys(ExamData).map((key, i) => (
               <div key={key} className="accordion-item">
                 <Accordion.Title
                   active={activeIndex === i}

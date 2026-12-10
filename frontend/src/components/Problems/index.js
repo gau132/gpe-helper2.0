@@ -1,4 +1,4 @@
-import React, { useReducer, useCallback, useState } from 'react';
+import React, { useReducer, useState } from 'react';
 import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 
@@ -12,96 +12,46 @@ import {
   Icon,
   Button,
 } from 'semantic-ui-react';
-import _ from 'lodash';
 import ProblemSnapshots from '../ProblemSnapshots';
-
-const problemReducer = (state, action) => {
-  switch (action.type) {
-    case 'CHANGE_SORT':
-      if (state.column === action.column) {
-        return {
-          ...state,
-          data: state.data.slice().reverse(),
-          direction:
-            state.direction === 'ascending' ? 'descending' : 'ascending',
-        };
-      }
-
-      return {
-        ...state,
-        column: action.column,
-        data: _.sortBy(state.data, [action.column]).reverse(),
-        direction: 'descending',
-      };
-    case 'CHANGE_FILTER':
-      return {
-        ...state,
-        data: action.data,
-      };
-    case 'ADD_FAVORITE': {
-      return {
-        ...state,
-        data: state.data.map((item, i) => (i === action.index
-          ? { ...item, favorite: item.favorite ? 0 : 1 }
-          : item)),
-      };
-    }
-    default:
-      throw new Error();
-  }
-};
+import {
+  problemsReducer,
+  initProblemsState,
+  getAllCategories,
+  toggleTag as toggleTagIn,
+  toggleFavorite,
+} from '../../utils/problems';
 
 function Problems({ className, ProblemData }) {
-  const [state, dispatch] = useReducer(problemReducer, {
-    column: null,
-    data: ProblemData || [],
-    direction: null,
-    filter: '',
-  });
+  const [state, dispatch] = useReducer(problemsReducer, ProblemData, initProblemsState);
 
+  const [filterText, setFilterText] = useState('');
   const [selectedTags, setSelectedTags] = useState([]);
   const [searchMode, setSearchMode] = useState('OR'); // 'OR' or 'AND'
 
-  const allCategories = _.uniq(_.flatten((ProblemData || []).map((p) => p.category))).sort();
+  const allCategories = getAllCategories(ProblemData);
 
-  const applyFilters = useCallback((filterText, tags, mode) => {
-    let filtered = (ProblemData || []).filter(
-      (p) => p.name.toLowerCase().includes(filterText.toLowerCase()),
-    );
-
-    if (tags.length > 0) {
-      filtered = filtered.filter((p) => {
-        if (mode === 'OR') {
-          return tags.some((t) => p.category.includes(t));
-        }
-        return tags.every((t) => p.category.includes(t));
-      });
-    }
-
+  const applyFilters = (text, tags, mode) => {
     dispatch({
-      type: 'CHANGE_FILTER',
-      data: filtered,
+      type: 'CHANGE_FILTER', text, tags, mode,
     });
-  }, [ProblemData]);
+  };
 
   const handleFilter = (e) => {
-    const filterValue = e.target.value;
-    state.filter = filterValue;
-    applyFilters(filterValue, selectedTags, searchMode);
+    const { value } = e.target;
+    setFilterText(value);
+    applyFilters(value, selectedTags, searchMode);
   };
 
   const toggleTag = (tag) => {
-    const newTags = selectedTags.includes(tag)
-      ? selectedTags.filter((t) => t !== tag)
-      : [...selectedTags, tag];
+    const newTags = toggleTagIn(selectedTags, tag);
     setSelectedTags(newTags);
-    applyFilters(state.filter || '', newTags, searchMode);
+    applyFilters(filterText, newTags, searchMode);
   };
 
   const toggleMode = () => {
     const newMode = searchMode === 'OR' ? 'AND' : 'OR';
     setSearchMode(newMode);
-    applyFilters(state.filter || '', selectedTags, newMode);
+    applyFilters(filterText, selectedTags, newMode);
   };
 
   const [modalSnapshotData, setModal] = useState({
@@ -114,18 +64,6 @@ function Problems({ className, ProblemData }) {
       visible: status,
       id: null,
     });
-  }
-
-  function addFavorite(pid) {
-    const pidData = JSON.parse(localStorage.getItem('gpe-favorite'));
-    let pidList = pidData || [];
-
-    if (pidList.includes(pid)) {
-      pidList = pidList.filter((value) => value !== pid);
-    } else {
-      pidList.push(pid);
-    }
-    localStorage.setItem('gpe-favorite', JSON.stringify(pidList));
   }
 
   if (!ProblemData) {
@@ -209,7 +147,7 @@ function Problems({ className, ProblemData }) {
                 className="clear-tags"
                 onClick={() => {
                   setSelectedTags([]);
-                  applyFilters(state.filter || '', [], searchMode);
+                  applyFilters(filterText, [], searchMode);
                 }}
               >
                 清除所有
@@ -273,7 +211,7 @@ function Problems({ className, ProblemData }) {
           </Table.Header>
 
           <Table.Body>
-            {state.data.map((problem, i) => (
+            {state.data.map((problem) => (
               <Table.Row key={problem.pid} className="problem-row">
                 <Table.Cell>
                   <div className="problem-cell-content">
@@ -327,9 +265,11 @@ function Problems({ className, ProblemData }) {
                   <button
                     type="button"
                     className={`fav-btn ${problem.favorite ? 'active' : ''}`}
+                    aria-label={problem.favorite ? `取消收藏 ${problem.name}` : `收藏 ${problem.name}`}
+                    aria-pressed={!!problem.favorite}
                     onClick={() => {
-                      addFavorite(problem.pid);
-                      dispatch({ type: 'ADD_FAVORITE', index: i });
+                      toggleFavorite(problem.pid);
+                      dispatch({ type: 'TOGGLE_FAVORITE', pid: problem.pid });
                     }}
                   >
                     <Icon name={problem.favorite ? 'heart' : 'heart outline'} />
