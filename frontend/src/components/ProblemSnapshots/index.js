@@ -14,19 +14,36 @@ function ProblemSnapshots({ modalData, handleStatusCallback }) {
 
   const isModal = !!modalData;
   const problemId = isModal ? modalData.id : id;
+  const passedName = isModal ? (modalData.name || '') : '';
   const visible = isModal ? modalData.visible : true;
+  const [extractedTitle, setExtractedTitle] = useState('');
+
+  function formatHeaderTitle(pid, rawTitle) {
+    const cleaned = (rawTitle || '')
+      .replace(new RegExp(`^\\s*${pid}\\s*[:\\-–—]?\\s*`), '')
+      .trim();
+    return cleaned ? `${pid} - ${cleaned}` : String(pid || '');
+  }
 
   function parseData(jsonObject) {
-    const updatedContent = (jsonObject.content || '').replace(
+    const rawContent = jsonObject.content || '';
+    const updatedContent = rawContent.replace(
       /src="\//g,
       `src="${process.env.PUBLIC_URL}/`,
     );
+    const headingMatch = rawContent.match(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/i);
+    const fallbackTitle = headingMatch
+      ? headingMatch[1].replace(/<[^>]+>/g, '').trim()
+      : '';
+    setExtractedTitle(fallbackTitle);
     setData({
       content: updatedContent,
       code: jsonObject.code || '',
     });
     setLoading(false);
   }
+
+  const displayTitle = formatHeaderTitle(problemId, passedName || extractedTitle);
 
   useEffect(() => {
     if (problemId) {
@@ -109,9 +126,7 @@ function ProblemSnapshots({ modalData, handleStatusCallback }) {
               &larr; 題目一覽
             </button>
             <span className="snap-id-tag">
-              ID ·
-              {' '}
-              {problemId}
+              {displayTitle}
             </span>
           </div>
           {body}
@@ -132,7 +147,7 @@ function ProblemSnapshots({ modalData, handleStatusCallback }) {
     >
       <div className="snap-modal-head">
         <span className="snap-id-tag">
-          {problemId}
+          {displayTitle}
         </span>
       </div>
       <div className="snap-modal-body">

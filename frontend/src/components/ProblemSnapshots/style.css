@@ -23,8 +23,8 @@
 }
 
 .snap-modal-head {
-  height: 44px;
-  padding: 0 20px;
+  min-height: 46px;
+  padding: 10px 44px 10px 20px;
   display: flex;
   align-items: center;
   border-bottom: 1px solid rgba(15, 17, 20, 0.1);
@@ -75,11 +75,14 @@
 }
 
 .snap-id-tag {
-  font-family: var(--font-mono, monospace);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--accent, #2c4352);
+  font-family: var(--font-display, sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary, #0f1114);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .snap-grid {
@@ -207,11 +210,41 @@
 }
 
 @media (max-width: 820px) {
+  .snap-modal.ui.modal {
+    width: calc(100vw - 16px) !important;
+    margin: 8px auto !important;
+  }
+  .snap-modal-head {
+    padding: 10px 40px 10px 14px;
+  }
+  .snap-id-tag {
+    font-size: 13.5px;
+    white-space: normal;
+    line-height: 1.35;
+  }
+  .snap-modal-body {
+    padding: 12px;
+    max-height: 82vh;
+  }
   .snap-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
   .snap-panel {
-    min-height: 240px;
-    max-height: 46vh;
+    min-height: 200px;
+    max-height: 44vh;
+  }
+  .snap-panel--light {
+    padding: 14px 16px;
+  }
+  .snap-panel--dark {
+    padding: 14px 14px;
+  }
+  .snap-problem-html {
+    font-size: 13px;
+  }
+  .snap-code-block {
+    font-size: 11.5px;
+    line-height: 1.55;
   }
 }

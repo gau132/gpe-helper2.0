@@ -106,12 +106,14 @@ function Problems({ className, ProblemData }) {
   const [modalSnapshotData, setModal] = useState({
     visible: false,
     id: null,
+    name: '',
   });
 
   function handleModalStatusCallback(status) {
     setModal({
       visible: status,
       id: null,
+      name: '',
     });
   }
 
@@ -279,7 +281,7 @@ function Problems({ className, ProblemData }) {
                       className="problem-link"
                       onClick={(e) => {
                         e.preventDefault();
-                        setModal({ visible: true, id: problem.pid });
+                        setModal({ visible: true, id: problem.pid, name: problem.name });
                       }}
                     >
                       {problem.name}

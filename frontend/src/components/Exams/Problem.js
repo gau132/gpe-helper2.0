@@ -38,6 +38,7 @@ const Problem = ({
   const [modalSnapshotData, setModal] = useState({
     visible: false,
     id: null,
+    name: '',
   });
 
   const [state, dispatch] = useReducer(problemReducer, {
@@ -50,6 +51,7 @@ const Problem = ({
     setModal({
       visible: status,
       id: null,
+      name: '',
     });
   }
 
@@ -95,6 +97,7 @@ const Problem = ({
                       setModal({
                         visible: true,
                         id: problem.pid,
+                        name: problem.name,
                       });
                     }}
                   >
