@@ -22,7 +22,7 @@ function Footer({ className }) {
     <footer className={className}>
       <div className="gpe-footer-inner">
         <span className="gpe-footer-left">
-          GPE.LAB &nbsp;·&nbsp; ©
+          GPE Helper &nbsp;·&nbsp; ©
           {' '}
           {new Date().getFullYear()}
           {' '}

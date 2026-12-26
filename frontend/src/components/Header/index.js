@@ -12,9 +12,7 @@ function Header({ className }) {
       <div className="gpe-header-inner">
         <div className="gpe-header-left">
           <Link to="/" className="gpe-brand">
-            GPE
-            <span className="gpe-brand-dot">.</span>
-            LAB
+            GPE Helper
           </Link>
         </div>
 

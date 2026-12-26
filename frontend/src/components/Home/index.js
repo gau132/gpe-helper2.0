@@ -9,7 +9,7 @@ function Home({ className }) {
       <section className="gpe-hero">
         <div className="gpe-watermark" aria-hidden="true">
           <span>GPE</span>
-          <span>LAB</span>
+          <span>HELPER</span>
         </div>
 
         <div className="gpe-container gpe-hero-inner">

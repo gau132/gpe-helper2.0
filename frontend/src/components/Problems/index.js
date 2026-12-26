@@ -10,7 +10,6 @@ import {
   Message,
   Input,
   Icon,
-  Button,
 } from 'semantic-ui-react';
 import _ from 'lodash';
 import ProblemSnapshots from '../ProblemSnapshots';
