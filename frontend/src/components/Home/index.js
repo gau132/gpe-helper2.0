@@ -101,18 +101,6 @@ function Home({ className }) {
               <p>依年份展開每一場正式 GPE 檢定考題清單，快速掌握歷史出題分佈與答對率。</p>
               <span className="gpe-module-link">OPEN &rarr;</span>
             </Link>
-
-            <a
-              href="https://gpe3.acm-icpc.tw/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="gpe-module-card"
-            >
-              <span className="mono-label gpe-dark-label">03 / JUDGE</span>
-              <h3>官方評測系統</h3>
-              <p>鎖定目標題型後，直接前往官方 GPE3 評測系統進行實戰提交與測資驗證。</p>
-              <span className="gpe-module-link">EXTERNAL &#8599;</span>
-            </a>
           </div>
         </div>
       </section>
@@ -355,7 +343,7 @@ export default styled(Home)`
 
   .gpe-module-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1px;
     background: var(--line-dark);
     border: 1px solid var(--line-dark);

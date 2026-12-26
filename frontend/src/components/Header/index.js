@@ -27,14 +27,6 @@ function Header({ className }) {
 
         <div className="gpe-header-right">
           <a
-            href="https://gpe3.acm-icpc.tw/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="gpe-ext-link"
-          >
-            GPE3 &#8599;
-          </a>
-          <a
             href="https://github.com/gau132/gpe-helper2.0"
             target="_blank"
             rel="noopener noreferrer"
