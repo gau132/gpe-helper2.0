@@ -36,10 +36,10 @@ function Header({ className }) {
           </a>
           <span className="gpe-sep" aria-hidden="true" />
           <a
-            href="https://gau132.github.io/personal_page/"
+            href="https://gau132.github.io/"
             className="gpe-ext-link gpe-back-home"
           >
-            &larr; GAU.LAB
+            &larr; GAU.WORK
           </a>
         </div>
       </div>
