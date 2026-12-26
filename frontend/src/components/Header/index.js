@@ -1,121 +1,168 @@
 import React from 'react';
 import styled from 'styled-components';
-import { Link } from 'react-router-dom';
-
-import {
-  Container,
-  Dropdown,
-  Menu,
-  Icon,
-  Button,
-} from 'semantic-ui-react';
+import { Link, useLocation } from 'react-router-dom';
 
 function Header({ className }) {
+  const { pathname } = useLocation();
+  const isProblems = pathname.startsWith('/problems');
+  const isExams = pathname.startsWith('/exams');
+
   return (
-    <div className={className}>
-      <Menu fixed="top" borderless className="custom-menu">
-        <Container>
-          <Menu.Item as={Link} header to="/" className="brand-item">
-            <Icon name="terminal" className="brand-icon" />
-            <span className="brand-text">GPE PLATFORM</span>
-          </Menu.Item>
-          <Menu.Menu position="right">
-            <Menu.Item as={Link} to="/problems" className="nav-link">題目一覽</Menu.Item>
-            <Menu.Item as={Link} to="/exams" className="nav-link">考試回顧</Menu.Item>
-            <Dropdown item simple icon="ellipsis vertical" className="nav-dropdown">
-              <Dropdown.Menu>
-                <Dropdown.Header>資源</Dropdown.Header>
-                <Dropdown.Item as="a" href="https://gpe3.acm-icpc.tw/" target="_blank">官方評測系統</Dropdown.Item>
-                <Dropdown.Item as="a" href="https://zerojudge.tw/" target="_blank">ZeroJudge</Dropdown.Item>
-              </Dropdown.Menu>
-            </Dropdown>
-            <Menu.Item className="github-item">
-              <Button
-                as="a"
-                href="https://github.com/gau132/gpe-helper2.0"
-                target="_blank"
-                className="github-button"
-              >
-                <Icon name="github" />
-                GitHub
-              </Button>
-            </Menu.Item>
-          </Menu.Menu>
-        </Container>
-      </Menu>
-    </div>
+    <header className={className}>
+      <div className="gpe-header-inner">
+        <div className="gpe-header-left">
+          <Link to="/" className="gpe-brand">
+            GPE
+            <span className="gpe-brand-dot">.</span>
+            LAB
+          </Link>
+        </div>
+
+        <nav className="gpe-nav" aria-label="Primary">
+          <Link to="/problems" className={`gpe-nav-link ${isProblems ? 'is-active' : ''}`}>
+            題目一覽
+          </Link>
+          <Link to="/exams" className={`gpe-nav-link ${isExams ? 'is-active' : ''}`}>
+            考試回顧
+          </Link>
+        </nav>
+
+        <div className="gpe-header-right">
+          <a
+            href="https://gpe3.acm-icpc.tw/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="gpe-ext-link"
+          >
+            GPE3 &#8599;
+          </a>
+          <a
+            href="https://github.com/gau132/gpe-helper2.0"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="gpe-ext-link"
+          >
+            GitHub &#8599;
+          </a>
+          <span className="gpe-sep" aria-hidden="true" />
+          <a
+            href="https://gau132.github.io/personal_page/"
+            className="gpe-ext-link gpe-back-home"
+          >
+            &larr; GAU.LAB
+          </a>
+        </div>
+      </div>
+    </header>
   );
 }
 
 export default styled(Header)`
-  .custom-menu {
-    background: rgba(255, 255, 255, 0.8) !important;
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03) !important;
-    height: 70px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  background-color: rgba(215, 219, 224, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-hairline);
+
+  .gpe-header-inner {
+    width: min(1360px, 100% - 48px);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
   }
 
-  .brand-item {
-    padding-left: 0 !important;
+  .gpe-brand {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink-primary);
+    text-decoration: none;
+    white-space: nowrap;
   }
 
-  .brand-icon {
-    color: #2185d0;
-    margin-right: 12px !important;
-    font-size: 1.5em !important;
+  .gpe-brand-dot {
+    color: var(--accent);
   }
 
-  .brand-text {
-    font-weight: 800;
-    letter-spacing: 1px;
-    font-size: 1.2rem;
-    color: #1b1c1d;
+  .gpe-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
   }
 
-  .nav-link {
-    font-weight: 500 !important;
-    color: #555 !important;
-    transition: color 0.3s ease !important;
+  .gpe-nav-link {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    padding: 4px 0;
+    border-bottom: 1.5px solid transparent;
+    transition: color 150ms ease, border-color 150ms ease;
+    white-space: nowrap;
   }
 
-  .nav-link:hover {
-    color: #2185d0 !important;
-    background: transparent !important;
+  .gpe-nav-link:hover,
+  .gpe-nav-link.is-active {
+    color: var(--ink-primary);
+    border-bottom-color: var(--ink-primary);
   }
 
-  .nav-dropdown {
-    color: #555 !important;
+  .gpe-header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
   }
 
-  .github-item {
-    padding: 0 0 0 10px !important;
-    display: flex !important;
-    align-items: center !important;
+  .gpe-sep {
+    width: 1px;
+    height: 12px;
+    background: var(--line-strong);
   }
 
-  .github-button {
-    background: #24292e !important;
-    color: white !important;
-    border-radius: 20px !important;
-    padding: 10px 18px !important;
-    font-weight: 600 !important;
-    display: flex !important;
-    align-items: center !important;
-    transition: all 0.3s ease !important;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  .gpe-ext-link {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    padding-bottom: 1px;
+    border-bottom: 1px solid transparent;
+    white-space: nowrap;
+    transition: color 150ms ease, border-color 150ms ease;
   }
 
-  .github-button:hover {
-    background: #000 !important;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2) !important;
-    color: white !important;
+  .gpe-ext-link:hover {
+    color: var(--ink-primary);
+    border-bottom-color: var(--accent);
   }
 
-  .github-button i {
-    margin-right: 8px !important;
-    margin-bottom: 0 !important;
-    font-size: 1.2em !important;
+  .gpe-back-home {
+    color: var(--accent);
+  }
+
+  @media (max-width: 760px) {
+    .gpe-ext-link:not(.gpe-back-home),
+    .gpe-sep {
+      display: none;
+    }
+    .gpe-header-inner {
+      width: calc(100% - 32px);
+      gap: 12px;
+    }
+    .gpe-nav {
+      gap: 16px;
+    }
   }
 `;

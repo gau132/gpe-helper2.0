@@ -1,438 +1,416 @@
 import React from 'react';
 import styled from 'styled-components';
-import {
-  Container,
-  Header,
-  Button,
-  Grid,
-  Icon,
-  Segment,
-  Card,
-} from 'semantic-ui-react';
 import { Link } from 'react-router-dom';
 
 function Home({ className }) {
   return (
     <div className={className}>
-      {/* Hero Section */}
-      <Segment
-        inverted
-        textAlign="center"
-        className="hero-section"
-        vertical
-      >
-        <div className="bg-pattern" />
-        <Container text className="hero-container">
-          <div className="hero-content">
-            <div className="badge">VERSION 2.0 RELEASED</div>
-            <Header
-              as="h1"
-              inverted
-              className="hero-title"
-            >
-              Master Your
-              {' '}
-              <span className="highlight">GPE</span>
-              {' '}
-              Skills
-            </Header>
-            <p className="hero-subtitle">
-              專業級程式檢定輔助平台。整合歷年考題趨勢，提供精準的 C++ 解題分析與戰略指導，助您高效突破檢定門檻。
-            </p>
-            <div className="hero-buttons">
-              <Button size="huge" as={Link} to="/problems" className="btn-primary">
-                立即探索題目
-                <Icon name="arrow right" style={{ marginLeft: '10px' }} />
-              </Button>
+      {/* Studio Cyclorama Hero */}
+      <section className="gpe-hero">
+        <div className="gpe-watermark" aria-hidden="true">
+          <span>GPE</span>
+          <span>LAB</span>
+        </div>
+
+        <div className="gpe-container gpe-hero-inner">
+          <div className="gpe-top-meta">
+            <span className="mono-label">GPE / EXAM ARCHIVE — EST. 2018</span>
+            <span className="mono-label">NYCU · C++ · PROBLEM ANALYTICS</span>
+          </div>
+
+          <div className="gpe-hero-split">
+            <div>
+              <span className="mono-label gpe-eyebrow">GPE HELPER 2.0</span>
+              <h1 className="gpe-hero-title">程式檢定分析平台</h1>
+              <p className="gpe-hero-desc">
+                整合 2018 年以來 GPE 歷屆考題趨勢、AC 率與出現頻率統計，提供推薦度排序、多標籤篩選與離線題目快照瀏覽。
+              </p>
+              <div className="gpe-cta-row">
+                <Link to="/problems" className="gpe-btn-primary">
+                  題目資源庫 &rarr;
+                </Link>
+                <Link to="/exams" className="gpe-btn-secondary">
+                  歷屆考試回顧 &rarr;
+                </Link>
+              </div>
+            </div>
+
+            <div className="gpe-hero-card">
+              <div className="mono-label">INDEX SUMMARY</div>
+              <div className="gpe-stat-grid">
+                <div className="gpe-stat-cell">
+                  <strong>2018–Now</strong>
+                  <span>Exam Archive</span>
+                </div>
+                <div className="gpe-stat-cell">
+                  <strong>100+</strong>
+                  <span>Problems</span>
+                </div>
+                <div className="gpe-stat-cell">
+                  <strong>AC · Freq</strong>
+                  <span>Sorting Keys</span>
+                </div>
+                <div className="gpe-stat-cell">
+                  <strong>Snapshots</strong>
+                  <span>Offline Viewer</span>
+                </div>
+              </div>
             </div>
           </div>
-        </Container>
-      </Segment>
 
-      {/* Philosophy Section */}
-      <Segment style={{ padding: '10em 0em' }} vertical className="philosophy-section">
-        <Grid container stackable verticalAlign="middle">
-          <Grid.Row>
-            <Grid.Column width={9}>
-              <div className="section-label">PLATFORM PHILOSOPHY</div>
-              <Header as="h2" className="section-title">
-                我們致力於提升您的
-                <br />
-                編程思維與實戰能力
-              </Header>
-              <p className="section-desc">
-                GPE 輔助平台不只是考題集合，更是您的專屬教練。透過數據分析與高品質的程式碼範例，我們幫助您建立深層的演算法邏輯。
-              </p>
-              <div className="feature-grid">
-                <div className="feature-item">
-                  <Icon name="chart line" size="large" />
-                  <div>
-                    <h4>趨勢分析</h4>
-                    <p>精確統計各類題型出現頻率，優化您的練習順序。</p>
-                  </div>
-                </div>
-                <div className="feature-item">
-                  <Icon name="code branch" size="large" />
-                  <div>
-                    <h4>最優解法</h4>
-                    <p>每道題目均附帶 C++ 範例，並標註時間與空間複雜度。</p>
-                  </div>
-                </div>
-              </div>
-            </Grid.Column>
-            <Grid.Column width={7} className="visual-column">
-              <div className="floating-card">
-                <Icon name="check circle" color="green" size="huge" />
-                <h3>100+ Problems</h3>
-                <p>Fully Analyzed & Explained</p>
-              </div>
-            </Grid.Column>
-          </Grid.Row>
-        </Grid>
-      </Segment>
-
-      {/* Navigation Cards */}
-      <Segment style={{ padding: '8em 0em', background: '#0a0a0a' }} vertical>
-        <Container>
-          <div className="center-header">
-            <div className="section-label white">EXPLORE FEATURES</div>
-            <Header as="h2" inverted className="section-title center">快速開始您的練習</Header>
+          <div className="gpe-trust-strip">
+            <div className="gpe-trust-item">
+              <span className="gpe-trust-label">Crawler</span>
+              <span className="gpe-trust-sub">pybin + lxml</span>
+            </div>
+            <div className="gpe-trust-item">
+              <span className="gpe-trust-label">Multi-Tag Filter</span>
+              <span className="gpe-trust-sub">AND / OR Query</span>
+            </div>
+            <div className="gpe-trust-item">
+              <span className="gpe-trust-label">Local Favorites</span>
+              <span className="gpe-trust-sub">Persistent State</span>
+            </div>
+            <div className="gpe-trust-item">
+              <span className="gpe-trust-label">Static Deploy</span>
+              <span className="gpe-trust-sub">GitHub Pages</span>
+            </div>
           </div>
-          <Grid columns={3} stackable style={{ marginTop: '4em' }}>
-            <Grid.Row>
-              <Grid.Column>
-                <Card fluid as={Link} to="/problems" className="dark-card">
-                  <Card.Content>
-                    <div className="card-icon-box blue">
-                      <Icon name="list ul" size="large" />
-                    </div>
-                    <Card.Header inverted>全題目一覽</Card.Header>
-                    <Card.Description>
-                      依推薦度、AC 率與考出次數進行篩選。支援關鍵字即時搜尋。
-                    </Card.Description>
-                  </Card.Content>
-                  <Card.Content extra>
-                    <span className="card-link">
-                      ENTER DATABASE
-                      {' '}
-                      <Icon name="chevron right" />
-                    </span>
-                  </Card.Content>
-                </Card>
-              </Grid.Column>
-              <Grid.Column>
-                <Card fluid as={Link} to="/exams" className="dark-card">
-                  <Card.Content>
-                    <div className="card-icon-box green">
-                      <Icon name="history" size="large" />
-                    </div>
-                    <Card.Header inverted>歷屆考試回顧</Card.Header>
-                    <Card.Description>
-                      重溫 2017 年至今的每一場正式考試。了解當年的考題分佈。
-                    </Card.Description>
-                  </Card.Content>
-                  <Card.Content extra>
-                    <span className="card-link">
-                      VIEW ARCHIVE
-                      {' '}
-                      <Icon name="chevron right" />
-                    </span>
-                  </Card.Content>
-                </Card>
-              </Grid.Column>
-              <Grid.Column>
-                <Card fluid as="a" href="https://gpe3.acm-icpc.tw/" target="_blank" className="dark-card">
-                  <Card.Content>
-                    <div className="card-icon-box orange">
-                      <Icon name="external alternate" size="large" />
-                    </div>
-                    <Card.Header inverted>官方評測連結</Card.Header>
-                    <Card.Description>
-                      準備好後，直接前往官方系統進行實戰演練與評測。
-                    </Card.Description>
-                  </Card.Content>
-                  <Card.Content extra>
-                    <span className="card-link">
-                      OPEN OFFICIAL SITE
-                      {' '}
-                      <Icon name="chevron right" />
-                    </span>
-                  </Card.Content>
-                </Card>
-              </Grid.Column>
-            </Grid.Row>
-          </Grid>
-        </Container>
-      </Segment>
+        </div>
+      </section>
 
-      {/* Call to Action */}
-      <Segment vertical className="cta-section">
-        <Container textAlign="center">
-          <Header as="h2" className="cta-title">準備好迎接挑戰了嗎？</Header>
-          <p className="cta-desc">立即加入，獲取最專業的 GPE 準備資源。</p>
-          <Button size="massive" as={Link} to="/problems" className="btn-primary">
-            開始我的練習
-          </Button>
-        </Container>
-      </Segment>
+      {/* Matte Obsidian Navigation Band */}
+      <section className="gpe-dark-band">
+        <div className="gpe-container">
+          <div className="gpe-section-head">
+            <span className="mono-label gpe-dark-label">EXPLORE / MODULES</span>
+            <h2>快速進入功能模組</h2>
+          </div>
+
+          <div className="gpe-module-grid">
+            <Link to="/problems" className="gpe-module-card">
+              <span className="mono-label gpe-dark-label">01 / DATABASE</span>
+              <h3>全題目一覽</h3>
+              <p>依推薦度、AC 率與 OnSite 出現次數排序，支援多標籤 AND/OR 交聯篩選與即時關鍵字搜尋。</p>
+              <span className="gpe-module-link">ENTER &rarr;</span>
+            </Link>
+
+            <Link to="/exams" className="gpe-module-card">
+              <span className="mono-label gpe-dark-label">02 / ARCHIVE</span>
+              <h3>歷屆考試回顧</h3>
+              <p>依年份展開每一場正式 GPE 檢定考題清單，快速掌握歷史出題分佈與答對率。</p>
+              <span className="gpe-module-link">OPEN &rarr;</span>
+            </Link>
+
+            <a
+              href="https://gpe3.acm-icpc.tw/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gpe-module-card"
+            >
+              <span className="mono-label gpe-dark-label">03 / JUDGE</span>
+              <h3>官方評測系統</h3>
+              <p>鎖定目標題型後，直接前往官方 GPE3 評測系統進行實戰提交與測資驗證。</p>
+              <span className="gpe-module-link">EXTERNAL &#8599;</span>
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
 
 export default styled(Home)`
-  .hero-section {
-    background: #050505 !important;
-    min-height: 90vh;
-    display: flex;
-    align-items: center;
+  .gpe-container {
+    width: min(1360px, 100% - 48px);
+    margin: 0 auto;
+  }
+
+  .gpe-hero {
     position: relative;
     overflow: hidden;
+    padding-top: calc(var(--header-height) + 28px);
+    background:
+      radial-gradient(ellipse 68% 54% at 50% 48%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 70%),
+      linear-gradient(180deg, var(--bg-studio-top) 0%, var(--bg-studio-mid) 56%, var(--bg-studio-bottom) 100%);
+    border-bottom: 1px solid var(--line-hairline);
   }
 
-  .bg-pattern {
+  .gpe-hero::before {
+    content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
-    background-size: 40px 40px;
-    opacity: 0.5;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(15, 17, 20, 0.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15, 17, 20, 0.032) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 
-  .hero-container {
+  .gpe-watermark {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 48px;
+    gap: 24px;
+    z-index: 0;
+  }
+
+  .gpe-watermark span {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(8rem, 22vw, 20rem);
+    line-height: 0.76;
+    letter-spacing: -0.055em;
+    color: rgba(15, 17, 20, 0.028);
+  }
+
+  .gpe-hero-inner {
     position: relative;
-    z-index: 10;
+    z-index: 1;
   }
 
-  .hero-content {
-    animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1);
+  .gpe-top-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line-hairline);
   }
 
-  .badge {
-    display: inline-block;
-    padding: 6px 12px;
-    background: rgba(33, 133, 208, 0.1);
-    color: #2185d0;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 2rem;
-    border: 1px solid rgba(33, 133, 208, 0.3);
-  }
-
-  .hero-title {
-    font-size: 5rem !important;
-    font-weight: 900 !important;
-    line-height: 1.1 !important;
-    margin-bottom: 1.5rem !important;
-    letter-spacing: -2px !important;
-  }
-
-  .hero-title .highlight {
-    background: linear-gradient(90deg, #2185d0, #00b5ad);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .hero-subtitle {
-    font-size: 1.4rem !important;
-    line-height: 1.6 !important;
-    color: rgba(255, 255, 255, 0.6) !important;
-    max-width: 600px;
-    margin: 0 auto 3rem auto !important;
-  }
-
-  .btn-primary {
-    background: #2185d0 !important;
-    color: white !important;
-    border-radius: 8px !important;
-    font-weight: 700 !important;
-    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
-  }
-
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(33, 133, 208, 0.4) !important;
-  }
-
-  .section-label {
-    font-size: 0.8rem;
-    font-weight: 800;
-    letter-spacing: 2px;
-    color: #2185d0;
-    margin-bottom: 1.5rem;
-  }
-
-  .section-label.white {
-    color: rgba(255, 255, 255, 0.5);
-  }
-
-  .section-title {
-    font-size: 3rem !important;
-    font-weight: 800 !important;
-    letter-spacing: -1px !important;
-    margin-bottom: 2rem !important;
-    color: #1b1c1d;
-  }
-
-  .section-title.center {
-    text-align: center;
-  }
-
-  .section-title.inverted {
-    color: white !important;
-  }
-
-  .section-desc {
-    font-size: 1.25rem;
-    line-height: 1.6;
-    color: #666;
-    margin-bottom: 3rem;
-  }
-
-  .feature-grid {
+  .gpe-hero-split {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: 48px;
+    padding: 56px 0 48px;
   }
 
-  .feature-item {
-    display: flex;
-    gap: 1.5rem;
-    align-items: flex-start;
+  .gpe-eyebrow {
+    display: block;
+    color: var(--accent);
+    margin-bottom: 10px;
   }
 
-  .feature-item i {
-    margin-top: 5px;
-    color: #2185d0;
-  }
-
-  .feature-item h4 {
-    margin: 0 0 0.5rem 0;
-    font-size: 1.2rem;
-    font-weight: 700;
-  }
-
-  .feature-item p {
-    color: #777;
+  .gpe-hero-title {
     margin: 0;
-  }
-
-  .visual-column {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .floating-card {
-    background: white;
-    padding: 3rem;
-    border-radius: 24px;
-    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.08);
-    text-align: center;
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .floating-card h3 {
-    font-size: 2.5rem;
-    margin: 1.5rem 0 0.5rem 0;
-    font-weight: 900;
-  }
-
-  .floating-card p {
-    color: #999;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    font-size: 0.8rem;
-  }
-
-  .center-header {
-    text-align: center;
-  }
-
-  .dark-card {
-    background: #1a1a1a !important;
-    border: 1px solid rgba(255, 255, 255, 0.05) !important;
-    border-radius: 16px !important;
-    padding: 1.5rem !important;
-    transition: all 0.3s ease !important;
-  }
-
-  .dark-card:hover {
-    background: #222 !important;
-    transform: translateY(-10px);
-    border-color: rgba(255, 255, 255, 0.1) !important;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
-  }
-
-  .dark-card .header {
-    color: white !important;
-    font-size: 1.5rem !important;
-    margin-top: 1.5rem !important;
-  }
-
-  .dark-card .description {
-    color: rgba(255, 255, 255, 0.5) !important;
-    margin-top: 1rem !important;
-    line-height: 1.6 !important;
-  }
-
-  .card-icon-box {
-    width: 60px;
-    height: 60px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .card-icon-box.blue { background: rgba(33, 133, 208, 0.1); color: #2185d0; }
-  .card-icon-box.green { background: rgba(33, 181, 173, 0.1); color: #00b5ad; }
-  .card-icon-box.orange { background: rgba(242, 113, 28, 0.1); color: #f2711c; }
-
-  .card-link {
-    color: #2185d0;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5.2vw, 4.5rem);
     font-weight: 700;
-    font-size: 0.8rem;
-    letter-spacing: 1px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
   }
 
-  .cta-section {
-    padding: 10em 0em !important;
-    background: #fcfcfc !important;
+  .gpe-hero-desc {
+    margin: 20px 0 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-secondary);
+    max-width: 46ch;
   }
 
-  .cta-title {
-    font-size: 3.5rem !important;
-    font-weight: 900 !important;
-    letter-spacing: -2px !important;
-    margin-bottom: 1.5rem !important;
+  .gpe-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    margin-top: 28px;
   }
 
-  .cta-desc {
-    font-size: 1.4rem;
-    color: #777;
-    margin-bottom: 3rem;
+  .gpe-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 22px;
+    border-radius: 2px;
+    border: 1px solid var(--ink-primary);
+    background: transparent;
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
   }
 
-  @keyframes slideUp {
-    from { opacity: 0; transform: translateY(40px); }
-    to { opacity: 1; transform: translateY(0); }
+  .gpe-btn-primary:hover {
+    background: var(--ink-primary);
+    color: #f2f4f6;
   }
 
-  @keyframes float {
-    0% { transform: translateY(0px); }
-    50% { transform: translateY(-20px); }
-    100% { transform: translateY(0px); }
+  .gpe-btn-secondary {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 2px;
   }
 
-  @media only screen and (max-width: 768px) {
-    .hero-title { font-size: 3rem !important; }
-    .section-title { font-size: 2.2rem !important; }
-    .philosophy-section { padding: 5em 0 !important; }
-    .cta-section { padding: 6em 0 !important; }
+  .gpe-btn-secondary:hover {
+    color: var(--ink-primary);
+    border-bottom-color: var(--ink-primary);
+  }
+
+  .gpe-hero-card {
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.55);
+    padding: 24px;
+  }
+
+  .gpe-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 16px;
+    background: var(--line-hairline);
+    border: 1px solid var(--line-hairline);
+  }
+
+  .gpe-stat-cell {
+    background: var(--bg-surface);
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .gpe-stat-cell strong {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .gpe-stat-cell span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .gpe-trust-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line-hairline);
+  }
+
+  .gpe-trust-item {
+    padding: 20px 20px 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-right: 1px solid var(--line-hairline);
+    padding-left: 20px;
+  }
+
+  .gpe-trust-item:first-child {
+    padding-left: 0;
+  }
+
+  .gpe-trust-item:last-child {
+    border-right: none;
+  }
+
+  .gpe-trust-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .gpe-trust-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  /* Dark Engineering Band */
+  .gpe-dark-band {
+    background: var(--bg-dark);
+    color: var(--ink-dark-primary);
+    padding: 80px 0;
+  }
+
+  .gpe-dark-label {
+    color: var(--ink-dark-secondary);
+  }
+
+  .gpe-section-head h2 {
+    margin: 8px 0 36px;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+    font-weight: 600;
+    color: var(--ink-dark-primary);
+  }
+
+  .gpe-module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line-dark);
+    border: 1px solid var(--line-dark);
+  }
+
+  .gpe-module-card {
+    background: var(--bg-dark);
+    padding: 32px 28px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: background-color 180ms ease;
+  }
+
+  .gpe-module-card:hover {
+    background: var(--bg-dark-card);
+  }
+
+  .gpe-module-card h3 {
+    margin: 4px 0 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink-dark-primary);
+  }
+
+  .gpe-module-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-dark-secondary);
+    flex: 1;
+  }
+
+  .gpe-module-link {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--accent-light);
+  }
+
+  @media (max-width: 900px) {
+    .gpe-hero-split,
+    .gpe-module-grid {
+      grid-template-columns: 1fr;
+    }
+    .gpe-trust-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .gpe-trust-item:nth-child(2n) {
+      border-right: none;
+    }
+    .gpe-trust-item:nth-child(3) {
+      padding-left: 0;
+    }
   }
 `;

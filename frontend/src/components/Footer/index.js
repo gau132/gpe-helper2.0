@@ -1,12 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import styled from 'styled-components';
-
-import {
-  Container,
-  Divider,
-  Icon,
-  Segment,
-} from 'semantic-ui-react';
 import ScrollTop from './ScrollTop';
 
 function Footer({ className }) {
@@ -26,55 +19,59 @@ function Footer({ className }) {
   }, []);
 
   return (
-    <div className={className}>
-      <Segment vertical className="footer-segment">
-        <Container textAlign="center">
-          <Divider section />
-          <div className="footer-content">
-            <div className="footer-brand">
-              <Icon name="terminal" />
-              <span>GPE PLATFORM</span>
-            </div>
-            <p className="footer-text">
-              ©
-              {' '}
-              {new Date().getFullYear()}
-              {' '}
-              全方位程式檢定輔助平台. 所有題目版權歸原出題單位所有.
-            </p>
-          </div>
-        </Container>
-      </Segment>
+    <footer className={className}>
+      <div className="gpe-footer-inner">
+        <span className="gpe-footer-left">
+          GPE.LAB &nbsp;·&nbsp; ©
+          {' '}
+          {new Date().getFullYear()}
+          {' '}
+          Hau-Je Gau
+        </span>
+        <span className="gpe-footer-right">
+          Based on setsal/GPE-Helper &nbsp;·&nbsp;
+          {' '}
+          <a href="https://github.com/gau132/gpe-helper2.0" target="_blank" rel="noopener noreferrer">
+            GitHub &#8599;
+          </a>
+        </span>
+      </div>
       <ScrollTop onClick={onScrollTop} show={!nearTop} />
-    </div>
+    </footer>
   );
 }
 
 export default styled(Footer)`
-  .footer-segment {
-    padding: 5em 0em !important;
-    background: #fcfcfc !important;
-    border-top: 1px solid #eee !important;
-  }
+  background: var(--bg-canvas);
+  border-top: 1px solid var(--line-hairline);
+  padding: 24px 0;
 
-  .footer-content {
-    opacity: 0.8;
-  }
-
-  .footer-brand {
-    font-weight: 700;
-    font-size: 1.2rem;
-    letter-spacing: 1px;
-    margin-bottom: 1rem;
+  .gpe-footer-inner {
+    width: min(1360px, 100% - 48px);
+    margin: 0 auto;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    gap: 10px;
-    color: #1b1c1d;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
   }
 
-  .footer-text {
-    font-size: 0.9rem;
-    color: #666;
+  .gpe-footer-left {
+    color: var(--ink-secondary);
+  }
+
+  a {
+    color: var(--ink-secondary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  a:hover {
+    color: var(--ink-primary);
+    border-bottom-color: var(--ink-primary);
   }
 `;

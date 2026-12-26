@@ -144,32 +144,55 @@ const Problem = ({
 
 export default styled(Problem)`
   .exam-problem-table {
-    border: none !important;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;
+    border: 1px solid var(--line-hairline) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .exam-problem-table thead th {
+    background: var(--bg-surface) !important;
+    color: var(--ink-muted) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.06em !important;
+    border-bottom: 1px solid var(--line-hairline) !important;
   }
 
   .problem-cell-content {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
+    flex-wrap: wrap;
   }
 
   .problem-name {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #1b1c1d;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-primary);
     text-decoration: none;
     white-space: nowrap;
   }
 
   .problem-name:hover {
-    color: #2185d0;
+    color: var(--accent);
     text-decoration: underline;
   }
 
   .category {
     display: flex;
     gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .category .ui.label {
+    border-radius: 2px !important;
+    background: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
+    padding: 3px 7px !important;
   }
 
   @media only screen and (max-width: 768px) {
