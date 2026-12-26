@@ -169,25 +169,23 @@ function Problems({ className, ProblemData }) {
         <div className="filter-controls">
           <div className="search-mode-toggle">
             <span className="mode-label">篩選模式:</span>
-            <Button.Group size="mini">
-              <Button
+            <div className="mode-switch" role="group" aria-label="Filter mode">
+              <button
                 type="button"
-                active={searchMode === 'OR'}
+                className={`mode-btn ${searchMode === 'OR' ? 'is-active' : ''}`}
                 onClick={() => searchMode !== 'OR' && toggleMode()}
-                color={searchMode === 'OR' ? 'blue' : null}
               >
                 OR
-              </Button>
-              <Button.Or />
-              <Button
+              </button>
+              <span className="mode-sep" aria-hidden="true">/</span>
+              <button
                 type="button"
-                active={searchMode === 'AND'}
+                className={`mode-btn ${searchMode === 'AND' ? 'is-active' : ''}`}
                 onClick={() => searchMode !== 'AND' && toggleMode()}
-                color={searchMode === 'AND' ? 'blue' : null}
               >
                 AND
-              </Button>
-            </Button.Group>
+              </button>
+            </div>
             <span className="mode-desc">
               {searchMode === 'OR' ? '(包含任一標籤)' : '(包含所有標籤)'}
             </span>
@@ -439,6 +437,41 @@ export default styled(Problems)`
     font-size: 12px;
     color: var(--ink-secondary);
     font-weight: 500;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mode-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 3px 2px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: color 140ms ease, border-color 140ms ease;
+  }
+
+  .mode-btn:hover {
+    color: var(--ink-primary);
+  }
+
+  .mode-btn.is-active {
+    color: var(--ink-primary);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+
+  .mode-sep {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--line-strong);
   }
 
   .tags-selector {
