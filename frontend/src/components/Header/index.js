@@ -39,7 +39,7 @@ function Header({ className }) {
             href="https://gau132.github.io/"
             className="gpe-ext-link gpe-back-home"
           >
-            &larr; GAU.WORK
+            &larr; GAU'S WORKS
           </a>
         </div>
       </div>
